@@ -396,3 +396,12 @@ relationship 67e28220-18ca-5576-a9ba-e71ed09f6fa5
 	fromColumn: Action.'Closed Date'
 	toColumn: 'Action Date'.Date
 
+relationship bd906735-01e4-5669-baaa-35e2ce823bb6
+	fromColumn: Action.InspectionWorkflowComponentType_key
+	toColumn: 'Inspection Workflow Component Type'.InspectionWorkflowComponentType_key
+
+relationship a015ce15-edb1-5280-a5bf-e26568f0f258
+	isActive: false
+	fromColumn: Action.AuditScoredResponse_key
+	toColumn: 'Scored Response'.AuditScoredResponse_key
+

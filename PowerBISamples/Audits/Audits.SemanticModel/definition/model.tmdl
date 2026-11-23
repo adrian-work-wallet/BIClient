@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Location","Wallet","Audit","Branch Option","Branch Option Fact","Checklist Answer Fact","Checklist Option","Date Time Answer Fact","Date Time Question","Grading Set Option","Audit Group","Inspected By Fact","Numeric Answer Fact","Numeric Question","Scored Response","Scored Response Fact","Score Section","Score Section Fact","Score Tag","Score Tag Fact","Audit Status","Audit Type","Contact","Unit","Audit Grading Set Option","Score Tag Grading Set Option","Score Section Grading Set Option","Scored Response Grading Set Option","Action","Action Update","Action Priority","Action Status"]
+annotation PBI_QueryOrder = ["Location","Wallet","Audit","Branch Option","Branch Option Fact","Checklist Answer Fact","Checklist Option","Date Time Answer Fact","Date Time Question","Grading Set Option","Audit Group","Inspected By Fact","Numeric Answer Fact","Numeric Question","Scored Response","Scored Response Fact","Score Section","Score Section Fact","Score Tag","Score Tag Fact","Audit Status","Audit Type","Contact","Unit","Audit Grading Set Option","Score Tag Grading Set Option","Score Section Grading Set Option","Scored Response Grading Set Option","Action","Action Update","Action Priority","Action Status","Inspection Workflow Component Type"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -57,6 +57,7 @@ ref table 'Action Priority'
 ref table 'Action Status'
 ref table 'Action Date'
 ref table 'Action Measures'
+ref table 'Inspection Workflow Component Type'
 
 ref cultureInfo en-GB
 

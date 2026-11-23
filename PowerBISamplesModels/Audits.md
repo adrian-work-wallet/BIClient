@@ -572,6 +572,9 @@ erDiagram
         calc OverdueBand
         calc Assignee
         calc Url
+        calc RaisedFrom
+        calc Question
+        calc CurrentResponse
     }
     "Action Status" {
         attr ActionStatus
@@ -615,4 +618,67 @@ erDiagram
     "Action Update" }o..|| "Action Status" : "ActionStatus_key"
     "Action" }o--|| "Action Date" : "Raised Date"
     "Action" }o..|| "Action Date" : "Closed Date"
+```
+
+## Audits - Action links
+
+```mermaid
+---
+config:
+  theme: neutral
+---
+erDiagram
+    "Action" {
+        attr TargetReference
+        attr Title
+        attr Description
+        attr Name
+        attr Email
+        attr CreatedOn
+        calc DueDate
+        calc ClosedOn
+        calc DaysToClose
+        calc ClosedOnTime
+        calc DaysOverdue
+        calc OverdueBand
+        calc Assignee
+        calc Url
+        calc RaisedFrom
+        calc Question
+        calc CurrentResponse
+    }
+    "Inspection Workflow Component Type" {
+        attr WorkflowComponentType
+    }
+    "Scored Response" {
+        attr ScoredResponseQuestion
+        attr ScoredResponseAnswer
+        calc Response
+        attr Section
+        calc Question
+    }
+    "Audit" {
+        attr Reference
+        attr AuditReference
+        attr InspectedOn
+        agg Score
+        agg PotentialScore
+        attr AverageScore
+        attr AveragePotentialScore
+        attr PercentageScore
+        agg Flags
+        attr ExternalIdentifier
+        calc ConductedBy
+        calc ScoreDisplay
+        calc AuditCount
+        attr PlannedStatusDate
+        attr ReportInProgressStatusDate
+        attr ReadyForReviewStatusDate
+        attr CompleteStatusDate
+        attr ClosedStatusDate
+        calc Url
+    }
+    "Action" }o--|| "Audit" : "Audit_key"
+    "Action" }o--|| "Inspection Workflow Component Type" : "InspectionWorkflowComponentType_key"
+    "Action" }o..|| "Scored Response" : "AuditScoredResponse_key"
 ```

@@ -857,6 +857,9 @@ erDiagram
         calc OverdueBand
         calc Assignee
         calc Url
+        calc RaisedFrom
+        calc Question
+        calc CurrentResponse
     }
     "Action Status" {
         attr ActionStatus
@@ -897,4 +900,105 @@ erDiagram
     "Action Update" }o..|| "Action Status" : "ActionStatus_key"
     "Action" }o--|| "Action Date" : "Raised Date"
     "Action" }o..|| "Action Date" : "Closed Date"
+```
+
+## Assets - Action links
+
+```mermaid
+---
+config:
+  theme: neutral
+---
+erDiagram
+    "Action" {
+        attr TargetReference
+        attr Title
+        attr Description
+        attr Name
+        attr Email
+        attr CreatedOn
+        calc DueDate
+        calc ClosedOn
+        calc DaysToClose
+        calc ClosedOnTime
+        calc DaysOverdue
+        calc OverdueBand
+        calc Assignee
+        calc Url
+        calc RaisedFrom
+        calc Question
+        calc CurrentResponse
+    }
+    "Inspection Workflow Component Type" {
+        attr WorkflowComponentType
+    }
+    "Inspection" {
+        calc InspectionCount
+        calc DefectsRaised
+        attr InspectedOn
+        agg Score
+        agg PotentialScore
+        attr AverageScore
+        attr AveragePotentialScore
+        attr PercentageScore
+        agg Defects
+        attr Passed
+        attr ExternalIdentifier
+        attr InspectedByCompany
+        attr InProgressStatusDate
+        attr ReadyForReviewStatusDate
+        attr CompleteStatusDate
+        attr ArchivedStatusDate
+        calc ScoreDisplay
+        calc InspectedBy
+        calc Url
+    }
+    "Observation" {
+        attr ObservedOn
+        attr ClosedOn
+        attr ClosureNotes
+        calc ObservationCount
+        calc OpenDefectCount
+        calc ClosedDefectCount
+        calc DefectCount
+        attr Deleted
+        calc ObservationNotes
+        attr IsFinalised
+        calc NewDefectCount
+        calc DaysOpen
+        calc OpenAgeBand
+        calc TimesSeenAgain
+    }
+    "Scored Response" {
+        attr ScoredResponseQuestion
+        attr ScoredResponseAnswer
+        attr Section
+        calc Question
+        calc Response
+    }
+    "Asset" {
+        attr AssetType
+        attr Reference
+        attr AssetName
+        attr AssetNotes
+        attr CreatedOn
+        calc AssetCount
+        calc Asset
+        calc OpenDefects
+        calc LatestAssignedTo
+        calc LastInspectionDate
+        calc DefectiveCount
+        calc AssignedCount
+        calc UnassignedCount
+        calc Url
+        calc DaysSinceInspection
+        calc InspectionBand
+    }
+    "Observation" }o--|| "Asset" : "Asset_key"
+    "Inspection" }o--|| "Asset" : "Asset_key"
+    "Action" }o--|| "Asset" : "Asset_key"
+    "Action" }o--|| "Inspection Workflow Component Type" : "InspectionWorkflowComponentType_key"
+    "Action" }o..|| "Inspection" : "AssetInspection_key"
+    "Action" }o..|| "Observation" : "AssetObservation_key"
+    "Action" }o..|| "Scored Response" : "AssetInspectionScoredResponse_key"
 ```

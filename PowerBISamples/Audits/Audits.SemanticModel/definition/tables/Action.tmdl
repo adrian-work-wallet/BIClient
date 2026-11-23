@@ -1,4 +1,4 @@
-/// Actions raised on audits. Deleted and orphaned actions are left out.
+/// Actions raised on audits, with the question each was raised from where Work Wallet records it. Deleted and orphaned actions are left out.
 table Action
 	lineageTag: 8d39ac02-a2fc-5978-a82d-5747ae2dce57
 
@@ -145,6 +145,37 @@ table Action
 		lineageTag: d4037440-3352-54c8-8b04-50ae813053e4
 		summarizeBy: none
 		sourceColumn: Wallet_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Workflow component (question) the action was raised from; blank when it wasn't raised from a question.
+	column WorkflowComponentId
+		dataType: string
+		isHidden
+		lineageTag: aeb1fb47-7440-5810-a0f1-944a0e4bac43
+		summarizeBy: none
+		sourceColumn: WorkflowComponentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectionWorkflowComponentType_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef3e2a6f-430d-563c-ae80-5168aa78a730
+		summarizeBy: none
+		sourceColumn: InspectionWorkflowComponentType_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The audit's current answer to the scored response the action was raised from (inactive relationship to Scored Response).
+	column AuditScoredResponse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c201bcd-26d5-50ba-af23-98f485e7510e
+		summarizeBy: none
+		sourceColumn: AuditScoredResponse_key
 
 		annotation SummarizationSetBy = Automatic
 
@@ -296,6 +327,57 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
+	/// What the action was raised from: the type of question, or '(No question)' when it was raised on the audit itself (also for actions loaded before Work Wallet sent this link).
+	column 'Raised From' =
+			VAR TypeCode = RELATED ( 'Inspection Workflow Component Type'[WorkflowComponentTypeCode] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( 'Action'[WorkflowComponentId] ), "(No question)",
+			        TypeCode = 5, "Checklist question",
+			        TypeCode = 6, "Text question",
+			        TypeCode = 7, "Signature",
+			        TypeCode = 8, "Image",
+			        TypeCode = 11, "Branch question",
+			        TypeCode = 15, "Numeric question",
+			        TypeCode = 17, "Date/time question",
+			        TypeCode = 18, "Scored response",
+			        "Other question"
+			    )
+		dataType: string
+		lineageTag: d53ca9ac-0b99-58e6-a00c-7dc745717d18
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Text of the audit question the action was raised from (blank for text, signature and image questions, which aren't in the extract).
+	column Question =
+			VAR ComponentId = 'Action'[WorkflowComponentId]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ComponentId ),
+			        COALESCE (
+			            MAXX ( FILTER ( 'Scored Response', 'Scored Response'[BranchId] = ComponentId ), 'Scored Response'[Scored Response Question] ),
+			            MAXX ( FILTER ( 'Branch Option', 'Branch Option'[BranchId] = ComponentId ), 'Branch Option'[Branch] ),
+			            MAXX ( FILTER ( 'Checklist Option', 'Checklist Option'[ChecklistId] = ComponentId ), 'Checklist Option'[Checklist Question] ),
+			            MAXX ( FILTER ( 'Numeric Question', 'Numeric Question'[QuestionId] = ComponentId ), 'Numeric Question'[Numeric Question] ),
+			            MAXX ( FILTER ( 'Date Time Question', 'Date Time Question'[QuestionId] = ComponentId ), 'Date Time Question'[Date Time Question] )
+			        )
+			    )
+		dataType: string
+		lineageTag: 7f268950-2c92-5e86-84ad-15ba6d5a8f71
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// For actions raised from a scored response: the audit's current answer to it, as at the last data refresh. Work Wallet doesn't record the answer given when the action was raised, so this changes if the answer is changed later. Blank if the answer has been cleared.
+	column 'Current Response' = LOOKUPVALUE ( 'Scored Response'[Scored Response Answer], 'Scored Response'[AuditScoredResponse_key], 'Action'[AuditScoredResponse_key] )
+		dataType: string
+		lineageTag: 792c2417-2002-5319-9fb0-e939601ec948
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Action = m
 		mode: import
 		source =
@@ -310,7 +392,16 @@ table Action
 				    mart_Audit = Source{[Schema="mart",Item="Audit"]}[Data],
 				    #"Merged Audit" = Table.NestedJoin(#"Filtered Rows", {"TargetId", "Wallet_key"}, mart_Audit, {"AuditId", "Wallet_key"}, "Audit", JoinKind.LeftOuter),
 				    #"Expanded Audit" = Table.ExpandTableColumn(#"Merged Audit", "Audit", {"Audit_key"}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Audit",{"_created", "_edited", "Deleted", "ActionType_key", "IsDeleted", "IsOrphaned"}),
+				    // AuditScoredResponse_key of the audit's current answer to the scored response each action was raised from (Work Wallet links an action to the question, not to the answer given at the time)
+				    mart_AuditScoredResponse = Source{[Schema="mart",Item="AuditScoredResponse"]}[Data],
+				    mart_AuditScoredResponseFact = Source{[Schema="mart",Item="AuditScoredResponseFact"]}[Data],
+				    #"Merged Response Branch" = Table.NestedJoin(Table.SelectColumns(mart_AuditScoredResponseFact, {"Audit_key", "AuditScoredResponse_key"}), {"AuditScoredResponse_key"}, Table.SelectColumns(mart_AuditScoredResponse, {"AuditScoredResponse_key", "BranchId"}), {"AuditScoredResponse_key"}, "Response", JoinKind.Inner),
+				    #"Scored Responses" = Table.ExpandTableColumn(#"Merged Response Branch", "Response", {"BranchId"}),
+				    #"Merged Scored Response" = Table.NestedJoin(#"Expanded Audit", {"Audit_key", "WorkflowComponentId"}, #"Scored Responses", {"Audit_key", "BranchId"}, "Scored Response", JoinKind.LeftOuter),
+				    #"Expanded Scored Response" = Table.ExpandTableColumn(#"Merged Scored Response", "Scored Response", {"AuditScoredResponse_key"}),
+				    // A scored response has at most one answer; keep one row per action regardless
+				    #"Distinct Actions" = Table.Distinct(#"Expanded Scored Response", {"Action_key"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Distinct Actions",{"_created", "_edited", "Deleted", "ActionType_key", "IsDeleted", "IsOrphaned", "InspectionId", "ObservationId"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"TargetReference", "Target Reference"}, {"AssignedTo", "Name"}, {"DueOn", "Due On"}, {"CreatedOn", "Created On"}, {"OriginalDueOn", "Original Due On"}, {"AssignedToEmail", "Email"}})
 				in
 				    #"Renamed Columns"

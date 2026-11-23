@@ -584,3 +584,22 @@ relationship 67e28220-18ca-5576-a9ba-e71ed09f6fa5
 	fromColumn: Action.'Closed Date'
 	toColumn: 'Action Date'.Date
 
+relationship bd906735-01e4-5669-baaa-35e2ce823bb6
+	fromColumn: Action.InspectionWorkflowComponentType_key
+	toColumn: 'Inspection Workflow Component Type'.InspectionWorkflowComponentType_key
+
+relationship 45fd4c86-0ab1-50dd-a5a8-63c07e5b1896
+	isActive: false
+	fromColumn: Action.AssetInspection_key
+	toColumn: Inspection.AssetInspection_key
+
+relationship bbf5b56b-8829-5cd6-bed1-384fc866029a
+	isActive: false
+	fromColumn: Action.AssetObservation_key
+	toColumn: Observation.AssetObservation_key
+
+relationship 86c39037-ef73-5e10-b1d0-d8961c97b7a4
+	isActive: false
+	fromColumn: Action.AssetInspectionScoredResponse_key
+	toColumn: 'Scored Response'.AssetInspectionScoredResponse_key
+

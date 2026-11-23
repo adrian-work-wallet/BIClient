@@ -80,6 +80,29 @@ Some datasets are hybrid, using placeholders in original fields and omitted fiel
       "IsOrphaned": false,
       "CreatedOn": "2025-09-01T08:30:15.1234567+00:00",
       "WalletId": "a3e1c9f2-5d4b-4330-9c2f-1c2b8f0d9a77"
+    },
+    {
+      "ActionId": "d527d521-6f3a-4b1c-9e2d-8a7b6c5d4e3f",
+      "ActionTypeCode": 8,
+      "TargetId": "a69d551c-2b4e-4f6a-8c1d-3e5f7a9b0c2d",
+      "TargetReference": "FL-0042",
+      "Title": "Replace worn forklift brake pads",
+      "Description": "Brake pads below minimum thickness at the last inspection. Replace before returning to service.",
+      "AssignedTo": "Avery Example",
+      "AssignedToEmail": "avery@example.invalid",
+      "PriorityCode": 8,
+      "DueOn": "2025-09-12",
+      "OriginalDueOn": "2025-09-12",
+      "ActionStatusCode": 1,
+      "Deleted": false,
+      "IsDeleted": false,
+      "IsOrphaned": false,
+      "CreatedOn": "2025-09-05T09:12:44.5551234+00:00",
+      "WalletId": "a3e1c9f2-5d4b-4330-9c2f-1c2b8f0d9a77",
+      "InspectionId": "10a36dee-7c5b-4a3d-9e1f-2b4c6d8e0f1a",
+      "ObservationId": "a77d8a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b",
+      "WorkflowComponentId": "a8cd3461-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "WorkflowComponentTypeCode": 18
     }
   ],
   "ActionUpdates": [
@@ -102,6 +125,12 @@ Notes
   - **DueOn**: `1900-01-01` indicates no data
   - **OriginalDueOn**: `1900-01-01` indicates no data
   - **Deleted**: DEPRECATED, use `IsDeleted` and `IsOrphaned` instead.
+  - **InspectionId**, **ObservationId**, **WorkflowComponentId**, **WorkflowComponentTypeCode**: currently returned only by the beta endpoint (`beta=true`). If `null` no field will be returned. They link an action to the inspection, observation and workflow component (question) it was raised from:
+    - Audit actions (`ActionTypeCode` 1): `InspectionId` is the `AuditId` (the same as `TargetId`); `ObservationId` is never returned.
+    - Asset actions (`ActionTypeCode` 8): `InspectionId` is the asset inspection that originally raised the observation, and `ObservationId` is the observation or defect the action belongs to.
+    - Other action types: never returned.
+    - `WorkflowComponentId` is returned when the action was raised from a question, with `WorkflowComponentTypeCode` (see [ReferenceData.md](./ReferenceData.md#general)). It matches the `BranchId` (scored responses, branches), `QuestionId` (numeric, date/time) or `ChecklistId` (checklists) in the Audits and AssetInspections2 answer datasets.
+    - The link is to the question, not the answer selected when the action was raised: joining to the answer datasets gives the current answer, which may have changed, may be several checklist options, or may no longer exist.
 
 ## AssetInspections2
 

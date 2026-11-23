@@ -51,6 +51,10 @@ BEGIN
             ,IsOrphaned
             ,CreatedOn
             ,WalletId
+            ,InspectionId
+            ,ObservationId
+            ,WorkflowComponentId
+            ,WorkflowComponentTypeCode
         )
         SELECT * FROM OPENJSON(@json, '$.Actions')
         WITH
@@ -72,6 +76,10 @@ BEGIN
             ,IsOrphaned bit
             ,CreatedOn datetimeoffset(7)
             ,WalletId uniqueidentifier
+            ,InspectionId uniqueidentifier -- omitted from the JSON when null
+            ,ObservationId uniqueidentifier -- omitted from the JSON when null
+            ,WorkflowComponentId uniqueidentifier -- omitted from the JSON when null
+            ,WorkflowComponentTypeCode int -- omitted from the JSON when null
         );
 
         EXEC mart.ETL_MaintainActionDimension @actionTable = @actionTable;

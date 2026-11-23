@@ -10,6 +10,10 @@ Product behaviour that affects how a report should count or judge records. Statu
 - An action belongs to the record it was raised on (`TargetId`, by `ActionTypeCode`: audit, issue, safety card, asset, briefing).
 - Exclude deleted (`Is Deleted`) and orphaned (`Is Orphaned`, the parent record is gone) actions.
 - **In a module's report** (the Audits, ReportedIssues, SafetyCards and Assets samples have an `Action` table), relate actions to the record by `TargetId` = the record's id (e.g. `AuditId`) and wallet, not by `TargetReference`: references can repeat (across wallets, and sometimes within one, e.g. audits planned together). For the same reason, record details pages are bound to the record's `Url`, not its reference. Older actions can point at records the module's extract doesn't hold (e.g. audits and safety cards from before the current module), so they have no record. Report-level filters on the record (e.g. Active safety cards or assets) also filter its actions.
+- **Question links** (Audits and Assets only; the mart `Action` columns `InspectionId`, `ObservationId`, `WorkflowComponentId` and `InspectionWorkflowComponentType_key`): an action raised from a question links to it. Audit actions: `InspectionId` is the audit (same as `TargetId`). Asset actions: `InspectionId` is the inspection that **first** raised the observation (a carried-forward defect appears in later inspections too, so don't infer the link from the inspection observations), and `ObservationId` is the defect.
+  - The link is to the question, not the answer chosen when the action was raised. Joining to the answers (by inspection and `WorkflowComponentId` = the question's `BranchId`/`QuestionId`/`ChecklistId`) gives the **current** answer; say so on the page.
+  - Expect several answer rows for checklist questions and none when the answer was cleared, so use left joins and don't assume one row per action.
+  - Many actions have no question link (raised on the record itself, other action types, older actions, or actions loaded before the link existed and not reloaded); label them rather than dropping them.
 
 ## Assets
 

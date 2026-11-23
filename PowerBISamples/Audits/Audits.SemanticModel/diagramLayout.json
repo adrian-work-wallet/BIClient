@@ -473,6 +473,19 @@
             "width": 234
           },
           "zIndex": 32
+        },
+        {
+          "location": {
+            "x": 3000,
+            "y": 1200
+          },
+          "nodeIndex": "Inspection Workflow Component Type",
+          "nodeLineageTag": "dd985094-93ae-4f4e-af73-236db0baeeb2",
+          "size": {
+            "height": 160,
+            "width": 260
+          },
+          "zIndex": 33
         }
       ],
       "name": "All tables",
@@ -1200,6 +1213,73 @@
         }
       ],
       "name": "Actions",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 12,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 400,
+            "y": 0
+          },
+          "nodeIndex": "Action",
+          "nodeLineageTag": "8d39ac02-a2fc-5978-a82d-5747ae2dce57",
+          "size": {
+            "height": 809,
+            "width": 257
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 750,
+            "y": 0
+          },
+          "nodeIndex": "Inspection Workflow Component Type",
+          "nodeLineageTag": "dd985094-93ae-4f4e-af73-236db0baeeb2",
+          "size": {
+            "height": 160,
+            "width": 260
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 750,
+            "y": 250
+          },
+          "nodeIndex": "Scored Response",
+          "nodeLineageTag": "0530d395-4153-4658-af7b-13b1611db825",
+          "size": {
+            "height": 400,
+            "width": 260
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Audit",
+          "nodeLineageTag": "e2381d2a-b787-4eaa-ac59-fbb97f1243ce",
+          "size": {
+            "height": 836,
+            "width": 257
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Action links",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,

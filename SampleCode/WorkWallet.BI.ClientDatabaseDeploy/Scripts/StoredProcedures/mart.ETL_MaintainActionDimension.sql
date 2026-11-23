@@ -26,12 +26,17 @@ BEGIN
             ,a.IsOrphaned
             ,a.CreatedOn
             ,w.Wallet_key
+            ,a.InspectionId
+            ,a.ObservationId
+            ,a.WorkflowComponentId
+            ,wct.InspectionWorkflowComponentType_key
         FROM
             @ActionTable AS a
             INNER JOIN mart.ActionStatus AS astat ON a.ActionStatusCode = astat.ActionStatusCode
             INNER JOIN mart.ActionType AS atype ON a.ActionTypeCode = atype.ActionTypeCode
             INNER JOIN mart.ActionPriority AS ap ON a.PriorityCode = ap.ActionPriorityCode
             INNER JOIN mart.Wallet AS w ON a.WalletId = w.WalletId
+            LEFT JOIN mart.InspectionWorkflowComponentType AS wct ON a.WorkflowComponentTypeCode = wct.WorkflowComponentTypeCode -- unknown codes give a NULL key rather than dropping the action
     ) AS source
     ON target.ActionId = source.ActionId
     WHEN MATCHED AND (
@@ -51,6 +56,10 @@ BEGIN
         OR target.IsOrphaned <> source.IsOrphaned
         OR target.CreatedOn <> source.CreatedOn
         OR target.Wallet_key <> source.Wallet_key
+        OR target.InspectionId IS DISTINCT FROM source.InspectionId
+        OR target.ObservationId IS DISTINCT FROM source.ObservationId
+        OR target.WorkflowComponentId IS DISTINCT FROM source.WorkflowComponentId
+        OR target.InspectionWorkflowComponentType_key IS DISTINCT FROM source.InspectionWorkflowComponentType_key
     )
     THEN
         UPDATE SET
@@ -70,6 +79,10 @@ BEGIN
             ,IsOrphaned = source.IsOrphaned
             ,CreatedOn = source.CreatedOn
             ,Wallet_key = source.Wallet_key
+            ,InspectionId = source.InspectionId
+            ,ObservationId = source.ObservationId
+            ,WorkflowComponentId = source.WorkflowComponentId
+            ,InspectionWorkflowComponentType_key = source.InspectionWorkflowComponentType_key
             ,_edited = SYSUTCDATETIME()
     WHEN NOT MATCHED BY TARGET THEN
         INSERT (
@@ -90,6 +103,10 @@ BEGIN
             ,IsOrphaned
             ,CreatedOn
             ,Wallet_key
+            ,InspectionId
+            ,ObservationId
+            ,WorkflowComponentId
+            ,InspectionWorkflowComponentType_key
         ) VALUES (
             source.ActionId
             ,source.ActionType_key
@@ -108,6 +125,10 @@ BEGIN
             ,source.IsOrphaned
             ,source.CreatedOn
             ,source.Wallet_key
+            ,source.InspectionId
+            ,source.ObservationId
+            ,source.WorkflowComponentId
+            ,source.InspectionWorkflowComponentType_key
         );
 
     PRINT 'MERGE mart.Action, number of rows = ' + CAST(@@ROWCOUNT AS varchar);

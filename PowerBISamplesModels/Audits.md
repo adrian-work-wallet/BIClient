@@ -620,7 +620,7 @@ erDiagram
     "Action" }o..|| "Action Date" : "Closed Date"
 ```
 
-## Audits - Action links
+## Audits - Action Links
 
 ```mermaid
 ---

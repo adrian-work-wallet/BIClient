@@ -902,7 +902,7 @@ erDiagram
     "Action" }o..|| "Action Date" : "Closed Date"
 ```
 
-## Assets - Action links
+## Assets - Action Links
 
 ```mermaid
 ---

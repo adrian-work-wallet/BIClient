@@ -98,11 +98,6 @@ table Action
 		summarizeBy: none
 		sourceColumn: Due On
 
-		variation Variation
-			isDefault
-			relationship: a664852e-57b3-4471-8280-e32f09bd7a85
-			defaultHierarchy: LocalDateTable_1a68d81b-af39-45d7-9ca1-d622f61db5ef.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -125,11 +120,6 @@ table Action
 		lineageTag: 2628d251-a6dc-49c3-a177-0504ccad9d6f
 		summarizeBy: none
 		sourceColumn: Created On
-
-		variation Variation
-			isDefault
-			relationship: 6b9ef040-d7fd-44f5-82e3-c4c32931516a
-			defaultHierarchy: LocalDateTable_63dc6543-5454-4316-966c-21e8d90c28e3.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -159,11 +149,6 @@ table Action
 		lineageTag: fe6f5270-45c5-423e-bbf1-d779d1bdf4ff
 		summarizeBy: none
 		sourceColumn: Original Due On
-
-		variation Variation
-			isDefault
-			relationship: 1515ee55-7e06-4f07-9903-a806c805fccb
-			defaultHierarchy: LocalDateTable_66c8308a-662f-4b19-9254-47cf6aee52dd.'Date Hierarchy'
 
 		changedProperty = IsHidden
 
@@ -273,7 +258,7 @@ table Action
 		lineageTag: 5d4bdbf3-4717-5659-9e39-051dc25b067d
 		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	/// Whether a closed action was closed on or before its due date (blank if not closed or no due date).
 	column 'Closed On Time' =
@@ -298,7 +283,7 @@ table Action
 		lineageTag: 32a97ade-126b-5be8-a4ee-cb613bd36cc8
 		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	/// Sort order for Overdue Band.
 	column 'Overdue Band Order' =
@@ -311,7 +296,7 @@ table Action
 		lineageTag: e44a7b44-81ed-548b-acf2-7e532d059bcf
 		summarizeBy: none
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	/// How long an open action has been overdue, as at the last data refresh.
 	column 'Overdue Band' = SWITCH ( 'Action'[Overdue Band Order], 1, "Up to 7 days", 2, "8–30 days", 3, "31–90 days", 4, "91–365 days", 5, "Over a year" )
@@ -351,6 +336,51 @@ table Action
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+	column InspectionId
+		dataType: string
+		isHidden
+		lineageTag: 0544a0fd-7855-4cb2-a495-c20ad1eb8aa0
+		summarizeBy: none
+		sourceColumn: InspectionId
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ObservationId
+		dataType: string
+		isHidden
+		lineageTag: 74aadff4-8e62-4d5d-b49c-abcc7ad00739
+		summarizeBy: none
+		sourceColumn: ObservationId
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkflowComponentId
+		dataType: string
+		isHidden
+		lineageTag: 37ed48f7-f69c-4333-b638-afce7274dc9b
+		summarizeBy: none
+		sourceColumn: WorkflowComponentId
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectionWorkflowComponentType_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2060aeb-d667-461c-8061-86877e1d3a2d
+		summarizeBy: none
+		sourceColumn: InspectionWorkflowComponentType_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 	partition Action = m
 		mode: import

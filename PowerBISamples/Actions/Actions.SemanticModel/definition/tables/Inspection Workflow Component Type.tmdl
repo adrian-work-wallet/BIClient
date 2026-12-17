@@ -1,0 +1,48 @@
+table 'Inspection Workflow Component Type'
+	lineageTag: b2c44afd-12ea-4a3c-90c9-e57d0aa44209
+
+	column InspectionWorkflowComponentType_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6aa8aea-7dff-4a40-af0d-f5aaa64729fa
+		summarizeBy: none
+		sourceColumn: InspectionWorkflowComponentType_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column WorkflowComponentTypeCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7783893-addd-4889-afe2-77d2ee892c86
+		summarizeBy: none
+		sourceColumn: WorkflowComponentTypeCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Workflow Component Type'
+		dataType: string
+		lineageTag: b5d3ca8d-fc2b-4e4f-9772-b23da64a1c8f
+		summarizeBy: none
+		sourceColumn: Workflow Component Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inspection Workflow Component Type' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("demo-workwalletbi.database.windows.net", "demo-workwalletbi"),
+				  #"Navigation 1" = Source{[Schema = "mart", Item = "InspectionWorkflowComponentType"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"_created", "_edited"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Removed columns", {{"WorkflowComponentType", "Workflow Component Type"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

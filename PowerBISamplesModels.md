@@ -44,7 +44,7 @@ inactive relationship. Each column is prefixed with its kind instead of its data
 * [Assets - Branch Option](PowerBISamplesModels/Assets.md#assets---branch-option)
 * [Assets - Measures](PowerBISamplesModels/Assets.md#assets---measures)
 * [Assets - Actions](PowerBISamplesModels/Assets.md#assets---actions)
-* [Assets - Action links](PowerBISamplesModels/Assets.md#assets---action-links)
+* [Assets - Action Links](PowerBISamplesModels/Assets.md#assets---action-links)
 
 ## Audits
 
@@ -61,7 +61,7 @@ inactive relationship. Each column is prefixed with its kind instead of its data
 * [Audits - Branch Option](PowerBISamplesModels/Audits.md#audits---branch-option)
 * [Audits - Measures](PowerBISamplesModels/Audits.md#audits---measures)
 * [Audits - Actions](PowerBISamplesModels/Audits.md#audits---actions)
-* [Audits - Action links](PowerBISamplesModels/Audits.md#audits---action-links)
+* [Audits - Action Links](PowerBISamplesModels/Audits.md#audits---action-links)
 
 ## Inductions
 

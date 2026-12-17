@@ -148,59 +148,6 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
-	/// Workflow component (question) the action was raised from; blank when it wasn't raised from a question.
-	column WorkflowComponentId
-		dataType: string
-		isHidden
-		lineageTag: aeb1fb47-7440-5810-a0f1-944a0e4bac43
-		summarizeBy: none
-		sourceColumn: WorkflowComponentId
-
-		annotation SummarizationSetBy = Automatic
-
-	column InspectionWorkflowComponentType_key
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: ef3e2a6f-430d-563c-ae80-5168aa78a730
-		summarizeBy: none
-		sourceColumn: InspectionWorkflowComponentType_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// The inspection that first raised the action's observation (inactive relationship to Inspection).
-	column AssetInspection_key
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: bdbf1304-369f-5a78-a5dc-cb05e8e40d82
-		summarizeBy: none
-		sourceColumn: AssetInspection_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// The observation (defect) the action belongs to (inactive relationship to Observation).
-	column AssetObservation_key
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: 16826ef2-b91c-52e9-9db1-543d43b75f49
-		summarizeBy: none
-		sourceColumn: AssetObservation_key
-
-		annotation SummarizationSetBy = Automatic
-
-	/// The inspection's current answer to the scored response the action was raised from (inactive relationship to Scored Response).
-	column AssetInspectionScoredResponse_key
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: 8c9d140c-2300-5f0d-9cfa-ea8aa1aecd58
-		summarizeBy: none
-		sourceColumn: AssetInspectionScoredResponse_key
-
-		annotation SummarizationSetBy = Automatic
-
 	/// Date part of Created On; relates actions to the Action Date table.
 	column 'Raised Date' = DATE ( YEAR ( 'Action'[Created On] ), MONTH ( 'Action'[Created On] ), DAY ( 'Action'[Created On] ) )
 		dataType: dateTime
@@ -346,6 +293,59 @@ table Action
 		lineageTag: 47077846-01ab-5df9-ba21-474f9490b521
 		dataCategory: WebUrl
 		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Workflow component (question) the action was raised from; blank when it wasn't raised from a question.
+	column WorkflowComponentId
+		dataType: string
+		isHidden
+		lineageTag: aeb1fb47-7440-5810-a0f1-944a0e4bac43
+		summarizeBy: none
+		sourceColumn: WorkflowComponentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectionWorkflowComponentType_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef3e2a6f-430d-563c-ae80-5168aa78a730
+		summarizeBy: none
+		sourceColumn: InspectionWorkflowComponentType_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The inspection that first raised the action's observation (inactive relationship to Inspection).
+	column AssetInspection_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdbf1304-369f-5a78-a5dc-cb05e8e40d82
+		summarizeBy: none
+		sourceColumn: AssetInspection_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The observation (defect) the action belongs to (inactive relationship to Observation).
+	column AssetObservation_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16826ef2-b91c-52e9-9db1-543d43b75f49
+		summarizeBy: none
+		sourceColumn: AssetObservation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The inspection's current answer to the scored response the action was raised from (inactive relationship to Scored Response).
+	column AssetInspectionScoredResponse_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c9d140c-2300-5f0d-9cfa-ea8aa1aecd58
+		summarizeBy: none
+		sourceColumn: AssetInspectionScoredResponse_key
 
 		annotation SummarizationSetBy = Automatic
 

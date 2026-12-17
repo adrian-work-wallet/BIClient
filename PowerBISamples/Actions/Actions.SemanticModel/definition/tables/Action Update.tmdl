@@ -72,11 +72,6 @@ table 'Action Update'
 		summarizeBy: none
 		sourceColumn: Created On
 
-		variation Variation
-			isDefault
-			relationship: f32b18bd-d9b9-4998-86d0-459de9df78f1
-			defaultHierarchy: LocalDateTable_b400b2e2-7e47-4c0d-b8da-bd1adbaec555.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column Wallet_key

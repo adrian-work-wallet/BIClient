@@ -1563,7 +1563,7 @@
           "nodeIndex": "Action Measures",
           "nodeLineageTag": "e179e581-3925-5eb2-b207-0ba1b499bd51",
           "size": {
-            "height": 989,
+            "height": 1000,
             "width": 325
           },
           "zIndex": 0
@@ -1598,14 +1598,14 @@
         },
         {
           "location": {
-            "x": 401,
+            "x": 366,
             "y": 29
           },
           "nodeIndex": "Action",
           "nodeLineageTag": "8d39ac02-a2fc-5978-a82d-5747ae2dce57",
           "size": {
-            "height": 821,
-            "width": 257
+            "height": 994,
+            "width": 336
           },
           "zIndex": 1
         },
@@ -1678,84 +1678,84 @@
       "nodes": [
         {
           "location": {
-            "x": 400,
-            "y": 0
+            "x": 581.40861953642889,
+            "y": 358.28109787506696
           },
           "nodeIndex": "Action",
           "nodeLineageTag": "8d39ac02-a2fc-5978-a82d-5747ae2dce57",
           "size": {
-            "height": 821,
-            "width": 257
+            "height": 534,
+            "width": 309
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 750,
-            "y": 0
+            "x": 954.71258957856594,
+            "y": 776.74598393426743
           },
           "nodeIndex": "Inspection Workflow Component Type",
           "nodeLineageTag": "dd985094-93ae-4f4e-af73-236db0baeeb2",
           "size": {
-            "height": 160,
-            "width": 260
+            "height": 152,
+            "width": 363
           },
           "zIndex": 1
         },
         {
           "location": {
-            "x": 750,
-            "y": 250
+            "x": 918.77990151116455,
+            "y": 0
           },
           "nodeIndex": "Inspection",
           "nodeLineageTag": "9cb6e7f8-8551-4efe-946a-8bf11e22d406",
           "size": {
-            "height": 400,
-            "width": 260
+            "height": 300,
+            "width": 234
           },
           "zIndex": 2
         },
         {
           "location": {
-            "x": 1100,
-            "y": 0
+            "x": 0,
+            "y": 302.67150082810849
           },
           "nodeIndex": "Observation",
           "nodeLineageTag": "c44fc457-11f3-4191-870e-f172d6a303f0",
           "size": {
-            "height": 400,
-            "width": 260
+            "height": 300,
+            "width": 287
           },
           "zIndex": 3
         },
         {
           "location": {
-            "x": 1100,
-            "y": 500
+            "x": 189.5795411950333,
+            "y": 720.99410669818053
           },
           "nodeIndex": "Scored Response",
           "nodeLineageTag": "d15a6c05-e72c-4300-9f4e-9c2e16532f55",
           "size": {
-            "height": 400,
-            "width": 260
+            "height": 300,
+            "width": 315
           },
           "zIndex": 4
         },
         {
           "location": {
-            "x": 0,
+            "x": 327.3713227097146,
             "y": 0
           },
           "nodeIndex": "Asset",
           "nodeLineageTag": "1fbdd36a-5356-45f3-8c79-63344009ee01",
           "size": {
-            "height": 667,
-            "width": 279
+            "height": 300,
+            "width": 234
           },
           "zIndex": 5
         }
       ],
-      "name": "Action links",
+      "name": "Action Links",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
@@ -1763,6 +1763,6 @@
       "tablesLocked": false
     }
   ],
-  "selectedDiagram": "Main",
+  "selectedDiagram": "Action Links",
   "defaultDiagram": "All tables"
 }

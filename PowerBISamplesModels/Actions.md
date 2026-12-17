@@ -55,6 +55,9 @@ erDiagram
         calc YearMonth
         calc SlicerDate
     }
+    "Inspection Workflow Component Type" {
+        attr WorkflowComponentType
+    }
     "Action" }o--|| "Priority" : "ActionPriority_key"
     "Action" }o--|| "Status" : "ActionStatus_key"
     "Action" }o--|| "Type" : "ActionType_key"
@@ -62,6 +65,7 @@ erDiagram
     "Action Update" }o..|| "Status" : "ActionStatus_key"
     "Action" }o--|| "Date" : "Raised Date"
     "Action" }o..|| "Date" : "Closed Date"
+    "Action" }o--|| "Inspection Workflow Component Type" : "InspectionWorkflowComponentType_key"
 ```
 
 ## Actions - Measures

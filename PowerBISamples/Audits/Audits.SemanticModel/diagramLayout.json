@@ -1234,33 +1234,33 @@
           "nodeIndex": "Action",
           "nodeLineageTag": "8d39ac02-a2fc-5978-a82d-5747ae2dce57",
           "size": {
-            "height": 809,
-            "width": 257
+            "height": 996,
+            "width": 332
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 750,
+            "x": 852,
             "y": 0
           },
           "nodeIndex": "Inspection Workflow Component Type",
           "nodeLineageTag": "dd985094-93ae-4f4e-af73-236db0baeeb2",
           "size": {
-            "height": 160,
-            "width": 260
+            "height": 184,
+            "width": 373
           },
           "zIndex": 1
         },
         {
           "location": {
-            "x": 750,
-            "y": 250
+            "x": 845,
+            "y": 256
           },
           "nodeIndex": "Scored Response",
           "nodeLineageTag": "0530d395-4153-4658-af7b-13b1611db825",
           "size": {
-            "height": 400,
+            "height": 392,
             "width": 260
           },
           "zIndex": 2
@@ -1279,7 +1279,7 @@
           "zIndex": 3
         }
       ],
-      "name": "Action links",
+      "name": "Action Links",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
@@ -1287,6 +1287,6 @@
       "tablesLocked": false
     }
   ],
-  "selectedDiagram": "Main",
+  "selectedDiagram": "Action Links",
   "defaultDiagram": "All tables"
 }

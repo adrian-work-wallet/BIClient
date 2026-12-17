@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 337.09144452239832,
-            "y": 321.69201948033469
+            "x": 505.11717436404058,
+            "y": 370.09955252169061
           },
           "nodeIndex": "Action",
           "size": {
@@ -22,8 +22,8 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": 308.94498745081069
+            "x": 776.238794639465,
+            "y": 152.15300693993015
           },
           "nodeIndex": "Priority",
           "size": {
@@ -34,8 +34,8 @@
         },
         {
           "location": {
-            "x": 170.85512469161529,
-            "y": 674.64865699913707
+            "x": 505.10445515509184,
+            "y": 871.17174961253784
           },
           "nodeIndex": "Status",
           "size": {
@@ -46,8 +46,8 @@
         },
         {
           "location": {
-            "x": 337.053247604546,
-            "y": -50
+            "x": 789.34256176496979,
+            "y": 608.8368770997572
           },
           "nodeIndex": "Type",
           "size": {
@@ -58,8 +58,8 @@
         },
         {
           "location": {
-            "x": 457.11421026549522,
-            "y": 694.44866638109988
+            "x": 220.95736827754934,
+            "y": 687.82629949209945
           },
           "nodeIndex": "Action Update",
           "size": {
@@ -70,8 +70,8 @@
         },
         {
           "location": {
-            "x": 743.34301736100588,
-            "y": 587.01324018019091
+            "x": 50,
+            "y": 485.67910828882765
           },
           "nodeIndex": "Wallet",
           "size": {
@@ -82,8 +82,8 @@
         },
         {
           "location": {
-            "x": 624.08943953773394,
-            "y": 127.74465284379426
+            "x": 243.37755009099732,
+            "y": 71.942825166270609
           },
           "nodeIndex": "Date",
           "nodeLineageTag": "9f926b70-3c67-50df-bdf9-e93c77dee92a",
@@ -95,8 +95,8 @@
         },
         {
           "location": {
-            "x": 977.34301736100588,
-            "y": 372.22433319054994
+            "x": 1023.3425617649698,
+            "y": 386.58587480626886
           },
           "nodeIndex": "Action Measures",
           "nodeLineageTag": "e179e581-3925-5eb2-b207-0ba1b499bd51",
@@ -105,10 +105,22 @@
             "width": 234
           },
           "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 527.5627958392663,
+            "y": -50
+          },
+          "nodeIndex": "Inspection Workflow Component Type",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 98.962492097465031,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
@@ -123,50 +135,24 @@
       "nodes": [
         {
           "location": {
-            "x": 406,
+            "x": 480,
             "y": 0
           },
           "nodeIndex": "Action",
           "nodeLineageTag": "12176f96-9cf3-4217-974c-5a09a67864cc",
           "size": {
-            "height": 896,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 73,
-            "y": 517
-          },
-          "nodeIndex": "Priority",
-          "nodeLineageTag": "4032f1a5-adc4-433d-921e-96584b1b539b",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 1
-        },
-        {
-          "location": {
-            "x": 815,
-            "y": 0
-          },
-          "nodeIndex": "Status",
-          "nodeLineageTag": "03d2c00e-a7ec-4faf-9670-076f95562c48",
-          "size": {
-            "height": 152,
-            "width": 234
+            "height": 988,
+            "width": 321
           },
           "zIndex": 5
         },
         {
           "location": {
-            "x": 70,
-            "y": 148
+            "x": 74,
+            "y": 0
           },
-          "nodeIndex": "Type",
-          "nodeLineageTag": "664c3cc6-f42d-4475-a024-89af882e2232",
+          "nodeIndex": "Priority",
+          "nodeLineageTag": "4032f1a5-adc4-433d-921e-96584b1b539b",
           "size": {
             "height": 152,
             "width": 234
@@ -175,8 +161,34 @@
         },
         {
           "location": {
-            "x": 829,
-            "y": 254
+            "x": 900,
+            "y": 70
+          },
+          "nodeIndex": "Status",
+          "nodeLineageTag": "03d2c00e-a7ec-4faf-9670-076f95562c48",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 58,
+            "y": 212
+          },
+          "nodeIndex": "Type",
+          "nodeLineageTag": "664c3cc6-f42d-4475-a024-89af882e2232",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1105,
+            "y": 261
           },
           "nodeIndex": "Action Update",
           "nodeLineageTag": "42e497ec-68cb-424a-ba56-053747a9e19b",
@@ -184,12 +196,12 @@
             "height": 347,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 710,
-            "y": 668
+            "x": 925,
+            "y": 706
           },
           "nodeIndex": "Date",
           "nodeLineageTag": "9f926b70-3c67-50df-bdf9-e93c77dee92a",
@@ -197,7 +209,20 @@
             "height": 278,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 621
+          },
+          "nodeIndex": "Inspection Workflow Component Type",
+          "nodeLineageTag": "b2c44afd-12ea-4a3c-90c9-e57d0aa44209",
+          "size": {
+            "height": 152,
+            "width": 359
+          },
+          "zIndex": 7
         }
       ],
       "name": "Main",
@@ -222,7 +247,7 @@
           "nodeIndex": "Action Measures",
           "nodeLineageTag": "e179e581-3925-5eb2-b207-0ba1b499bd51",
           "size": {
-            "height": 995,
+            "height": 1000,
             "width": 260
           },
           "zIndex": 1

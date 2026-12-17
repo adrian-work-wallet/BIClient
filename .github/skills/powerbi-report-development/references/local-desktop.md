@@ -25,8 +25,10 @@ Neither writes the project files. Files change only when Desktop saves, or when 
 - **Modeling MCP licence**: the user reads and accepts the EULA. An agent must not accept it unprompted.
 - **Desktop**: File > Options and settings > Options > Security > enable external tool access through secure local APIs.
 - **Bridge CLI** (Node 20 or later): `npm install -g @microsoft/powerbi-report-authoring-cli@latest`, then `powerbi-report-author --version`.
-- **Open the `.pbip` in Desktop.** Connect with `ListLocalInstances`, then `Connect` using the `localhost:<port>` connection string. The port changes every time Desktop starts, so never commit it.
-- Launching Copilot from Desktop writes `.github/instructions/pbicontext.instructions.md` (connection details) and a `.gitignore` into the project. Both are throwaway and ignored.
+- **Open the `.pbip` in Desktop.** Connect with `ListLocalInstances`, then `Connect` using the `localhost:<port>` connection string it returns. The port changes every time Desktop starts, so list again after any restart and never commit it.
+  - `ListLocalInstances` returns one entry per running instance: process id, port, connection string and the Desktop window title (the project name). When several instances are open, choose by that title, not by position. (Only seen with a single instance so far.)
+  - The preview bridge doesn't use the port: it finds the Desktop window from the report folder, and `status` reports a `hostInstanceId` (the Desktop process id), which also changes on restart.
+- Launching Copilot from Desktop writes `.github/instructions/pbicontext.instructions.md` (connection details) and a `.gitignore` into the project. Both are throwaway and ignored. The file is removed when Desktop restarts and its port goes stale, so don't rely on it after the first connection.
 
 ## One writer at a time
 

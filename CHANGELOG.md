@@ -8,7 +8,7 @@ The format loosely follows Keep a Changelog principles (dates in YYYY-MM-DD). Ve
 
 ### Added (Unreleased)
 
-- Actions: actions raised on audits and assets now record the question they were raised from, and for assets the inspection and defect, so you can see which question led to an action and, for scored responses, its current answer. These links currently come from the beta Actions endpoint (`SetBetaFlag`). Requires a DB deploy; run a full Actions reload afterwards to add the links to existing actions.
+- Actions: actions raised on audits and assets now record the question they were raised from, and for assets the inspection and defect, so you can see which question led to an action and, for scored responses, its current answer. Requires a DB deploy; run a full Actions reload afterwards to add the links to existing actions.
 - Power BI samples: the Actions, Audits and Assets models show what each action was raised from (the type of question), and the Audits and Assets models also show the question and, for scored responses, its current answer. Deploy the database before refreshing these models.
 
 ## [5.2.1] - 2026-11-01

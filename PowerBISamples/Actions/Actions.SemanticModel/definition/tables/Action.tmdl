@@ -337,6 +337,7 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Audit or asset inspection the action was raised from: for audit actions the audit (same as TargetId), for asset actions the inspection that first raised its defect. Blank for other actions.
 	column InspectionId
 		dataType: string
 		isHidden
@@ -348,6 +349,7 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Asset observation (defect) the action belongs to. Blank for other actions.
 	column ObservationId
 		dataType: string
 		isHidden
@@ -359,6 +361,7 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Workflow component (question) the action was raised from; blank when it wasn't raised from a question.
 	column WorkflowComponentId
 		dataType: string
 		isHidden
@@ -370,6 +373,7 @@ table Action
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Type of question the action was raised from; use Raised From.
 	column InspectionWorkflowComponentType_key
 		dataType: int64
 		isHidden
@@ -381,6 +385,31 @@ table Action
 		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = User
+
+	/// What the action was raised from: for audit and asset actions the type of question, or '(No question)' when it was raised on the audit, asset or inspection itself (also for actions loaded before Work Wallet sent this link); '(Not applicable)' for other kinds of action.
+	column 'Raised From' =
+			VAR ActionTypeCode = RELATED ( 'Type'[ActionTypeCode] )
+			VAR TypeCode = RELATED ( 'Inspection Workflow Component Type'[WorkflowComponentTypeCode] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ( ActionTypeCode IN { 1, 8 } ), "(Not applicable)",
+			        ISBLANK ( 'Action'[WorkflowComponentId] ), "(No question)",
+			        TypeCode = 5, "Checklist question",
+			        TypeCode = 6, "Text question",
+			        TypeCode = 7, "Signature",
+			        TypeCode = 8, "Image",
+			        TypeCode = 11, "Branch question",
+			        TypeCode = 15, "Numeric question",
+			        TypeCode = 17, "Date/time question",
+			        TypeCode = 18, "Scored response",
+			        "Other question"
+			    )
+		dataType: string
+		lineageTag: d53ca9ac-0b99-58e6-a00c-7dc745717d18
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Action = m
 		mode: import

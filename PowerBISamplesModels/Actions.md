@@ -30,6 +30,7 @@ erDiagram
         calc OverdueBand
         calc Assignee
         calc Url
+        calc RaisedFrom
     }
     "Priority" {
         attr Priority
@@ -56,7 +57,6 @@ erDiagram
         calc SlicerDate
     }
     "Inspection Workflow Component Type" {
-        attr WorkflowComponentType
     }
     "Action" }o--|| "Priority" : "ActionPriority_key"
     "Action" }o--|| "Status" : "ActionStatus_key"

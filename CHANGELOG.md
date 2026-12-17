@@ -8,8 +8,8 @@ The format loosely follows Keep a Changelog principles (dates in YYYY-MM-DD). Ve
 
 ### Added (Unreleased)
 
-- Actions: actions raised on audits and assets now record the audit or asset inspection, the asset observation (defect) and the question they were raised from (`InspectionId`, `ObservationId`, `WorkflowComponentId` and the question type), so they can be related to the specific question and its current answer, e.g. a scored response. Other actions are unaffected. The fields are currently returned only by the beta Actions endpoint (`SetBetaFlag`). Requires a DB deploy; run a full Actions reload afterwards to fill them in for existing actions.
-- Power BI samples: in the Audits and Assets semantic models, each action now shows the type of question it was raised from (`Raised From`), the question's text (`Question`) and, for scored responses, the current answer (`Current Response`), and has relationships to the question type and (inactive, for use in your own measures) to the scored response and, for assets, the inspection and defect it was raised from. The Audits model gains the `Inspection Workflow Component Type` table. No report pages change. The models read the new `mart.Action` columns, so deploy the database before refreshing them.
+- Actions: actions raised on audits and assets now record the question they were raised from, and for assets the inspection and defect, so you can see which question led to an action and, for scored responses, its current answer. These links currently come from the beta Actions endpoint (`SetBetaFlag`). Requires a DB deploy; run a full Actions reload afterwards to add the links to existing actions.
+- Power BI samples: the Actions, Audits and Assets models show what each action was raised from (the type of question), and the Audits and Assets models also show the question and, for scored responses, its current answer. Deploy the database before refreshing these models.
 
 ## [5.2.1] - 2026-11-01
 

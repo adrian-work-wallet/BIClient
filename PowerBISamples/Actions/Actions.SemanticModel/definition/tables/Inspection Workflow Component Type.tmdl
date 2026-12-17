@@ -1,3 +1,4 @@
+/// Lookup of workflow component (question) types, using the names Work Wallet stores. Hidden: use Action[Raised From] for friendly labels.
 table 'Inspection Workflow Component Type'
 	lineageTag: b2c44afd-12ea-4a3c-90c9-e57d0aa44209
 
@@ -27,6 +28,7 @@ table 'Inspection Workflow Component Type'
 
 	column 'Workflow Component Type'
 		dataType: string
+		isHidden
 		lineageTag: b5d3ca8d-fc2b-4e4f-9772-b23da64a1c8f
 		summarizeBy: none
 		sourceColumn: Workflow Component Type

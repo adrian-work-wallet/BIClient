@@ -10,7 +10,7 @@ annotation PBI_QueryOrder = ["Action","Priority","Status","Type","Action Update"
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table Action
 ref table Priority

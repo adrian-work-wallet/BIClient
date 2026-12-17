@@ -57,11 +57,6 @@ table Induction
 		summarizeBy: none
 		sourceColumn: Created On
 
-		variation Variation
-			isDefault
-			relationship: d9d09264-81b9-4632-bf43-4836b55cdccf
-			defaultHierarchy: LocalDateTable_6cd50e72-c259-4411-9694-0da3a01f05bd.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column Active

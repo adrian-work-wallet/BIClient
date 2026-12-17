@@ -39,11 +39,6 @@ table Issue
 		summarizeBy: none
 		sourceColumn: Occurred On
 
-		variation Variation
-			isDefault
-			relationship: 73d05e09-ab27-49a5-bd9c-161d56304324
-			defaultHierarchy: LocalDateTable_dd6b34cd-63e1-4379-86f1-b704b3815539.'Date Hierarchy'
-
 		changedProperty = FormatString
 
 		annotation SummarizationSetBy = Automatic
@@ -56,11 +51,6 @@ table Issue
 		lineageTag: e7cd2682-ebca-46d4-bad5-3e5c5b1b47b0
 		summarizeBy: none
 		sourceColumn: Reported On
-
-		variation Variation
-			isDefault
-			relationship: 8b95d563-308b-4625-9e6b-b7ab8f8d82eb
-			defaultHierarchy: LocalDateTable_4d0d0353-a3b2-4593-b15b-b12b1a357e5a.'Date Hierarchy'
 
 		changedProperty = FormatString
 
@@ -142,11 +132,6 @@ table Issue
 		summarizeBy: none
 		sourceColumn: Close Date
 
-		variation Variation
-			isDefault
-			relationship: 63b8be96-d8c3-430c-aaf5-6c86aae32d05
-			defaultHierarchy: LocalDateTable_d42af790-e611-47ac-becb-b8ec788208a5.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -217,11 +202,6 @@ table Issue
 		lineageTag: 33bd60d0-54b8-4d10-b23d-0d093e1df3d9
 		summarizeBy: none
 		sourceColumn: Under Investigation Date
-
-		variation Variation
-			isDefault
-			relationship: fd9f608b-66ee-402a-95d8-1d0f4a117fa9
-			defaultHierarchy: LocalDateTable_4113c75e-2ddf-4c5a-ac16-c0a9c2a98c42.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

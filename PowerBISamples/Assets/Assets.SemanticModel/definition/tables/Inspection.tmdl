@@ -115,11 +115,6 @@ table Inspection
 		summarizeBy: none
 		sourceColumn: Inspected On
 
-		variation Variation
-			isDefault
-			relationship: 19c68a27-c72c-4ee1-9131-9c2ce7c08865
-			defaultHierarchy: LocalDateTable_6f97f8c7-3065-4a3a-a9af-6233a93072c8.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -225,11 +220,6 @@ table Inspection
 		summarizeBy: none
 		sourceColumn: In Progress Status Date
 
-		variation Variation
-			isDefault
-			relationship: afda8e88-ee83-4052-9a13-46b15790ecb4
-			defaultHierarchy: LocalDateTable_667c89c4-6ac5-42c7-ae87-415e9f161b4a.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -240,11 +230,6 @@ table Inspection
 		lineageTag: 1d2e3187-cec8-49b2-a549-cc4ce8558f61
 		summarizeBy: none
 		sourceColumn: Ready For Review Status Date
-
-		variation Variation
-			isDefault
-			relationship: 42f4b742-8adf-4b83-b4e9-e423a2f41f7d
-			defaultHierarchy: LocalDateTable_724f1fd4-ed70-495c-9bec-2ae3a2ca53fa.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -257,11 +242,6 @@ table Inspection
 		summarizeBy: none
 		sourceColumn: Complete Status Date
 
-		variation Variation
-			isDefault
-			relationship: ac4d0801-09ad-4139-9259-5efd37706b56
-			defaultHierarchy: LocalDateTable_cbf297e1-76d7-4564-a3c8-52c69430838f.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -272,11 +252,6 @@ table Inspection
 		lineageTag: 0a2b1a1a-a374-4401-97ea-e19f8112cdf3
 		summarizeBy: none
 		sourceColumn: Archived Status Date
-
-		variation Variation
-			isDefault
-			relationship: 648dac71-2229-4a82-a6a7-9d17cb0a23b8
-			defaultHierarchy: LocalDateTable_a50c46dd-af9d-44c6-ab1d-e8e6381159df.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

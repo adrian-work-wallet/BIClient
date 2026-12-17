@@ -55,11 +55,6 @@ table 'Assignment History'
 		summarizeBy: none
 		sourceColumn: Actioned On
 
-		variation Variation
-			isDefault
-			relationship: 21822d9d-70fb-449c-a391-c72892303c7e
-			defaultHierarchy: LocalDateTable_e606528f-20e0-40a8-9fec-9f1f7011e6bc.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}

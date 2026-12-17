@@ -51,11 +51,6 @@ table 'Observation Note'
 		summarizeBy: none
 		sourceColumn: Created On
 
-		variation Variation
-			isDefault
-			relationship: 28c8acbf-2464-49fd-98e5-480b541f460a
-			defaultHierarchy: LocalDateTable_340854e5-c2b0-43a0-aeb0-db77543a8c8a.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -78,11 +73,6 @@ table 'Observation Note'
 		lineageTag: ffaf0fe5-8df6-4147-a1eb-675e6dc9f7f3
 		summarizeBy: none
 		sourceColumn: Edited On
-
-		variation Variation
-			isDefault
-			relationship: 8e85dd64-b541-4188-b3f8-c7f5a87c18e5
-			defaultHierarchy: LocalDateTable_768cd4ff-e152-468f-86fc-7173ebb8fe3a.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

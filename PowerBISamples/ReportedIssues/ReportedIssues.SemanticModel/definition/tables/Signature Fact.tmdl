@@ -99,11 +99,6 @@ table 'Signature Fact'
 		summarizeBy: none
 		sourceColumn: Signed On
 
-		variation Variation
-			isDefault
-			relationship: 27c710d6-f2b3-4724-b514-fba6b8a1d17c
-			defaultHierarchy: LocalDateTable_3d20e287-b104-4ee2-89de-f928079e5948.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column Wallet_key

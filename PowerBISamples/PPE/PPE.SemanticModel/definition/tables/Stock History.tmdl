@@ -76,11 +76,6 @@ table 'Stock History'
 		summarizeBy: none
 		sourceColumn: Actioned On
 
-		variation Variation
-			isDefault
-			relationship: 6eb8075b-0068-4578-8056-af1b1516d356
-			defaultHierarchy: LocalDateTable_0b142ea6-4d11-4451-b39c-7a919543f3ec.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}

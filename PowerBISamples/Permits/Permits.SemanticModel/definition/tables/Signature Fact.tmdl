@@ -59,11 +59,6 @@ table 'Signature Fact'
 		summarizeBy: none
 		sourceColumn: Signed At
 
-		variation Variation
-			isDefault
-			relationship: 6077e9c4-f181-4e4d-a551-3c24f771d282
-			defaultHierarchy: LocalDateTable_0e6b3a7f-f87f-4d4f-9fb0-c41484a01042.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}

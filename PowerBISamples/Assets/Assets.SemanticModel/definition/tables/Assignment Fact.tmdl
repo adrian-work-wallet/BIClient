@@ -44,11 +44,6 @@ table 'Assignment Fact'
 		summarizeBy: none
 		sourceColumn: From
 
-		variation Variation
-			isDefault
-			relationship: 814fb15d-06d8-4ce4-a948-315025ed72be
-			defaultHierarchy: LocalDateTable_7213fd5e-a0e1-4360-ad5a-4e7a26d063b5.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -80,11 +75,6 @@ table 'Assignment Fact'
 		lineageTag: d55d33dc-9d1f-40c9-9399-2f96401d8874
 		summarizeBy: none
 		sourceColumn: To
-
-		variation Variation
-			isDefault
-			relationship: 5d4ced6d-043b-4bdc-aba4-fb0ff43a7597
-			defaultHierarchy: LocalDateTable_9ad9a484-b478-496a-8fab-70e22744f21a.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

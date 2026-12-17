@@ -5,21 +5,6 @@ relationship 72dc5da0-4042-40a7-8342-51f03af1e646
 
 	annotation PBI_IsFromSource = FS
 
-relationship 73d05e09-ab27-49a5-bd9c-161d56304324
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Issue.'Occurred On'
-	toColumn: LocalDateTable_dd6b34cd-63e1-4379-86f1-b704b3815539.Date
-
-relationship 8b95d563-308b-4625-9e6b-b7ab8f8d82eb
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Issue.'Reported On'
-	toColumn: LocalDateTable_4d0d0353-a3b2-4593-b15b-b12b1a357e5a.Date
-
-relationship 63b8be96-d8c3-430c-aaf5-6c86aae32d05
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Issue.'Close Date'
-	toColumn: LocalDateTable_d42af790-e611-47ac-becb-b8ec788208a5.Date
-
 relationship cdc13d88-3481-44bb-b0a9-38f67ac55944
 	crossFilteringBehavior: bothDirections
 	fromColumn: Issue.Location_key
@@ -231,11 +216,6 @@ relationship b51b35c8-0832-3298-2d74-ba4cc235f728
 	fromColumn: Issue.LeadInvestigatorContact_key
 	toColumn: 'Lead Investigator Contact'.Contact_key
 
-relationship fd9f608b-66ee-402a-95d8-1d0f4a117fa9
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Issue.'Under Investigation Date'
-	toColumn: LocalDateTable_4113c75e-2ddf-4c5a-ac16-c0a9c2a98c42.Date
-
 relationship e19ae741-822d-4008-9707-036c5e97abde
 	isActive: false
 	fromColumn: Issue.LeadInvestigatorContact_key
@@ -262,21 +242,6 @@ relationship 39edd156-4fba-a068-ff8e-5576011e089c
 relationship ac22db75-eb54-c4d8-4f23-7e65ca99967b
 	fromColumn: 'Person Fact'.Contact_key
 	toColumn: 'Person Contact'.Contact_key
-
-relationship e530c9c0-1fb5-4432-a005-0041d077a851
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Date Time Answer Fact'.'Date and Time Answer'
-	toColumn: LocalDateTable_6a38ef02-c6fe-4f9a-b058-8766b3f40304.Date
-
-relationship 1501e626-e403-4a5a-96a3-8c23850d36d8
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Date Time Answer Fact'.'Date Answer'
-	toColumn: LocalDateTable_20613e89-593f-451e-b782-4e4744df7929.Date
-
-relationship 27c710d6-f2b3-4724-b514-fba6b8a1d17c
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Signature Fact'.'Signed On'
-	toColumn: LocalDateTable_3d20e287-b104-4ee2-89de-f928079e5948.Date
 
 relationship b2e6e0c3-e4f3-4152-84f4-108ea6d73337
 	crossFilteringBehavior: bothDirections

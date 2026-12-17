@@ -55,11 +55,6 @@ table 'Date Time Answer Fact'
 		summarizeBy: none
 		sourceColumn: Date and Time Answer
 
-		variation Variation
-			isDefault
-			relationship: e530c9c0-1fb5-4432-a005-0041d077a851
-			defaultHierarchy: LocalDateTable_6a38ef02-c6fe-4f9a-b058-8766b3f40304.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column 'Date Answer'
@@ -68,11 +63,6 @@ table 'Date Time Answer Fact'
 		lineageTag: a038e2d6-487c-44f0-8d71-ddda2318af87
 		summarizeBy: none
 		sourceColumn: Date Answer
-
-		variation Variation
-			isDefault
-			relationship: 1501e626-e403-4a5a-96a3-8c23850d36d8
-			defaultHierarchy: LocalDateTable_20613e89-593f-451e-b782-4e4744df7929.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

@@ -59,11 +59,6 @@ table 'Safety Card'
 		summarizeBy: none
 		sourceColumn: Reported Time
 
-		variation Variation
-			isDefault
-			relationship: 3678d027-4425-4620-a291-11c0628037e0
-			defaultHierarchy: LocalDateTable_f9be0dac-6de7-4412-ae73-25cfa4796258.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -139,11 +134,6 @@ table 'Safety Card'
 		lineageTag: 5f0131bc-d03e-46dd-ba19-4dec3dc786bb
 		summarizeBy: none
 		sourceColumn: Signature Date
-
-		variation Variation
-			isDefault
-			relationship: dc22753d-51c4-452d-95ae-d560f8383099
-			defaultHierarchy: LocalDateTable_eb98d27e-b207-4a82-9273-91957b9f2442.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

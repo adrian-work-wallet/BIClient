@@ -32,11 +32,6 @@ table 'Date Time Answer Fact'
 		summarizeBy: none
 		sourceColumn: Date and Time Answer
 
-		variation Variation
-			isDefault
-			relationship: 672a080c-7257-49d8-b1fd-96c18a5d54c8
-			defaultHierarchy: LocalDateTable_7ef8035e-357b-4b15-b518-4c8691a6c936.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -47,11 +42,6 @@ table 'Date Time Answer Fact'
 		lineageTag: c35734ea-a589-4f4b-aa86-849843565cb9
 		summarizeBy: none
 		sourceColumn: Date Answer
-
-		variation Variation
-			isDefault
-			relationship: 4568f5b7-68e6-49a0-a1c7-b35e17ef3bed
-			defaultHierarchy: LocalDateTable_c4db13f9-0b56-4937-94a5-cbc70a59eb25.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

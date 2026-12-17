@@ -70,11 +70,6 @@ table 'Taken By'
 		summarizeBy: none
 		sourceColumn: Taken On
 
-		variation Variation
-			isDefault
-			relationship: e7fe03a5-5028-43ed-a1e3-2e1f33504bd2
-			defaultHierarchy: LocalDateTable_705796de-106f-48c0-811d-f11b3483f209.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}

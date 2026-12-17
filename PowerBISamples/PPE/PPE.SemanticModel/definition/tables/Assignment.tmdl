@@ -43,11 +43,6 @@ table Assignment
 		summarizeBy: none
 		sourceColumn: Assigned On
 
-		variation Variation
-			isDefault
-			relationship: 5f6c5bd0-1f38-483c-8077-d40733f4fd61
-			defaultHierarchy: LocalDateTable_d4a131a7-d277-4787-9568-f7f8f8301f2f.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -60,11 +55,6 @@ table Assignment
 		lineageTag: 8d8cc5e0-21c1-4a1e-b81f-53a9bc40030a
 		summarizeBy: none
 		sourceColumn: Expired On
-
-		variation Variation
-			isDefault
-			relationship: 075671d3-4f96-405e-bf83-f5f85749938f
-			defaultHierarchy: LocalDateTable_6ec53d14-0639-4b98-b617-ee016ff3a454.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -126,11 +116,6 @@ table Assignment
 		lineageTag: 195c30fc-3d43-415d-a2bc-e1b0b48c7329
 		summarizeBy: none
 		sourceColumn: Replacement Requested On
-
-		variation Variation
-			isDefault
-			relationship: 1b04408e-9ab2-4993-bcad-ea3b1780c1ca
-			defaultHierarchy: LocalDateTable_1d9f4524-968f-4891-b5b8-221b52b154f2.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

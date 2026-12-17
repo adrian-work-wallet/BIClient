@@ -90,11 +90,6 @@ table Permit
 		summarizeBy: none
 		sourceColumn: Issued On
 
-		variation Variation
-			isDefault
-			relationship: bd56e3e7-ec1c-464a-9841-7ecbad91de66
-			defaultHierarchy: LocalDateTable_55b7fdf5-ca9f-42af-a60a-4aef862a76d8.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column 'Issued For Minutes'
@@ -113,11 +108,6 @@ table Permit
 		summarizeBy: none
 		sourceColumn: Issued Expiry
 
-		variation Variation
-			isDefault
-			relationship: bb25036b-40de-403b-b6ac-ae94041b30ed
-			defaultHierarchy: LocalDateTable_1849e61a-88cf-4015-aad3-d07751c2d5c7.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column 'Closed On'
@@ -126,11 +116,6 @@ table Permit
 		lineageTag: b063977a-a34f-489c-92e2-3bbf57a8a8a2
 		summarizeBy: none
 		sourceColumn: Closed On
-
-		variation Variation
-			isDefault
-			relationship: 0174ce8a-5a10-45bf-9c1e-8a88dc018596
-			defaultHierarchy: LocalDateTable_5994158e-734d-437f-b126-414813922861.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

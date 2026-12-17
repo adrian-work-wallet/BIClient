@@ -75,11 +75,6 @@ table Asset
 		summarizeBy: none
 		sourceColumn: Created On
 
-		variation Variation
-			isDefault
-			relationship: 10c11389-33ee-4a59-876a-424adf1193ea
-			defaultHierarchy: LocalDateTable_37a1848f-35ef-46e0-8dbf-84012bdaf89c.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
@@ -150,11 +145,6 @@ table Asset
 		formatString: dd/mm/yyyy hh:nn
 		lineageTag: 8b80a8f4-74dd-4037-a804-269f97bb91c7
 		summarizeBy: none
-
-		variation Variation
-			isDefault
-			relationship: 72f3b611-7593-498f-8568-418cf232178e
-			defaultHierarchy: LocalDateTable_63a987a6-743d-4041-aed1-6b8fe393d68e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

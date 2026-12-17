@@ -8,18 +8,15 @@ model Model
 
 annotation PBI_QueryOrder = ["Induction","Custom Question","Custom Question Fact","Induction Status","Taken By","Taken Status","Wallet","Contact"]
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Induction
-ref table DateTableTemplate_107499ea-2eac-40c2-b775-9a473148087d
-ref table LocalDateTable_6cd50e72-c259-4411-9694-0da3a01f05bd
 ref table 'Custom Question'
 ref table 'Custom Question Fact'
 ref table 'Induction Status'
 ref table 'Taken By'
-ref table LocalDateTable_705796de-106f-48c0-811d-f11b3483f209
 ref table 'Taken Status'
 ref table Wallet
 ref table Contact

@@ -8,22 +8,18 @@ model Model
 
 annotation PBI_QueryOrder = ["Location","Wallet","Audit","Branch Option","Branch Option Fact","Checklist Answer Fact","Checklist Option","Date Time Answer Fact","Date Time Question","Grading Set Option","Audit Group","Inspected By Fact","Numeric Answer Fact","Numeric Question","Scored Response","Scored Response Fact","Score Section","Score Section Fact","Score Tag","Score Tag Fact","Audit Status","Audit Type","Contact","Unit","Audit Grading Set Option","Score Tag Grading Set Option","Score Section Grading Set Option","Scored Response Grading Set Option","Action","Action Update","Action Priority","Action Status","Inspection Workflow Component Type"]
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Location
 ref table Wallet
 ref table Audit
-ref table DateTableTemplate_ceb8e268-435b-4c30-9e5d-524e53bcc032
-ref table LocalDateTable_7ce7b00e-94c4-470d-90cb-c5a5a678fcc4
 ref table 'Branch Option'
 ref table 'Branch Option Fact'
 ref table 'Checklist Answer Fact'
 ref table 'Checklist Option'
 ref table 'Date Time Answer Fact'
-ref table LocalDateTable_7ef8035e-357b-4b15-b518-4c8691a6c936
-ref table LocalDateTable_c4db13f9-0b56-4937-94a5-cbc70a59eb25
 ref table 'Date Time Question'
 ref table 'Grading Set Option'
 ref table 'Audit Group'
@@ -44,11 +40,6 @@ ref table 'Audit Grading Set Option'
 ref table 'Score Tag Grading Set Option'
 ref table 'Score Section Grading Set Option'
 ref table 'Scored Response Grading Set Option'
-ref table LocalDateTable_fda11284-a3ee-40cf-813b-3696b4901676
-ref table LocalDateTable_bb722a11-fc1e-4341-87a1-270cad5e0332
-ref table LocalDateTable_f43044b6-27ef-4aac-8e48-e015f1e27b14
-ref table LocalDateTable_9ed60e5b-72de-44e1-ac21-bcec5f161ce0
-ref table LocalDateTable_82e4754d-c2c2-4548-acbf-270c54686ffc
 ref table Date
 ref table 'Audit Measures'
 ref table Action

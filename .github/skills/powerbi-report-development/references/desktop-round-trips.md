@@ -23,6 +23,7 @@ Saving in Power BI Desktop rewrites files into its own form. Expect this after e
   - Table-level properties are reordered (`lineageTag` before `dataCategory`).
   - Measures can move to a different position in the table file. Measures added to a table since the last Desktop save are moved to the end of the table (after the existing ones).
   - `relationships.tmdl` ends with a blank line (`tmdl.add_relationship` writes it).
+  - **`model.tmdl`** gains `"MCP-PBIModeling"` in the `PBI_ProTooling` annotation (e.g. `["DevMode","MCP-PBIModeling"]`) the first time Desktop saves after the Modeling MCP tools have edited or refreshed the model. It marks that these tools touched the model. Commit it with the Desktop save; don't strip it by hand, because the next save writes it again.
   - Names are quoted only when they contain spaces or special characters (`Action.'Raised Date'`, not `'Action'.'Raised Date'`), even when the name is a DAX keyword that must be quoted inside DAX expressions. Pass unquoted table names to `tmdl.add_relationship` unless they contain spaces.
   - Content is otherwise unchanged.
 - **`diagramLayout.json`** can show as modified in `git status` with no content change (a timestamp-only touch); it clears itself. When the user tidies the model diagram, node positions and sizes change; those changes are harmless.
@@ -31,6 +32,7 @@ Saving in Power BI Desktop rewrites files into its own form. Expect this after e
 ## How to handle it
 
 - **Commit a Desktop save on its own**, with no other edits (e.g. "Power BI Desktop save (no functional change)"), so later diffs show only real changes.
+- **Unsaved changes in Desktop** can come from model edits, refreshes and model processing as well as from the user. The plugin's preview protocol treats them as a hard stop for reloading (see [Local Desktop loop](./local-desktop.md)). Ask the user to save or discard; a save after net-zero tool edits changes nothing but the `PBI_ProTooling` annotation above.
 - **Review a Desktop save structurally**, comparing property by property against the last commit (ignore whitespace and ordering). Then publish it and check the affected pages still render as before.
 - **Don't overwrite the user's Desktop edits.** Commit a Desktop save before regenerating anything (the helpers refuse to write over uncommitted changes). If a rebuild script no longer reproduces the committed files, carry the differences into the script first.
 - **Generate files in Desktop's form** (no final line break, current schema versions, whole-pixel positions, `active` flags, no empty `objects`). `pbir.py` and `tmdl.py` already do this, so regenerating after a Desktop save should give no differences. If a Desktop save still changes generated files, update the tools to match.

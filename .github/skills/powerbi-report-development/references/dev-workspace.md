@@ -1,5 +1,7 @@
 # Developing Against a Power BI Workspace
 
+For day-to-day iteration, prefer the [local Desktop loop](./local-desktop.md): it checks DAX, refreshes and captures pages against the model open in Desktop, with no publishing and no refresh limit. Use a workspace for the final check in the service (date formats, query limits, drillthrough) and for anything the local loop can't do.
+
 The loop: edit files, publish to a development workspace (seconds), check measures with DAX, then check the rendered pages in the integrated browser.
 
 ## One-off setup (by the user)

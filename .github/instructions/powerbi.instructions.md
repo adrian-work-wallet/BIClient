@@ -11,7 +11,7 @@ applyTo: "PowerBISamples/**, Tools/PowerBI/**"
 | --- | --- | --- |
 | This file | Rules for this repo's samples | No |
 | [`powerbi-style.instructions.md`](powerbi-style.instructions.md) | Work Wallet house style: layout, colours, fonts, wording | Yes, or replace it with a customer's style |
-| `powerbi-report-development` skill | How to build and check PBIP reports and models; the `Tools/PowerBI` helpers | Yes |
+| `powerbi-report-development` skill | How to build and check PBIP reports and models: the `Tools/PowerBI` helpers, the local Desktop loop (Modeling MCP and preview bridge) and a development workspace | Yes |
 | `work-wallet-bi-reporting` skill | Work Wallet data, module behaviour, portal figures and links | Yes |
 | `/powerbi-change` prompt (`.github/prompts/powerbi-change.prompt.md`) | Starts a report change with all of the above loaded | Yes, with the links adjusted |
 
@@ -37,7 +37,8 @@ The samples are developed against the Work Wallet demo wallet, but must not depe
 
 - **The committed `.Report`, `.SemanticModel` and theme files are the source of truth.** Build scripts are throwaway and stay in the session workspace.
 - **Never overwrite the user's Power BI Desktop edits.** Commit a Desktop save on its own before regenerating anything. The helpers refuse to write over uncommitted changes.
-- **Keep workspace, report and model IDs out of the repo.**
+- **One writer at a time when Desktop is open.** Changes made through the Modeling MCP tools live only in Desktop until the user saves, and the plugin's preview protocol won't reload while Desktop has unsaved changes. Never save, discard or accept licence terms on the user's behalf. See the `powerbi-report-development` skill's local Desktop loop.
+- **Keep workspace, report and model IDs out of the repo,** and Desktop's local connection details (the `localhost:<port>` string and `pbicontext.instructions.md`, which is git-ignored).
 
 ## Theme
 

@@ -29,6 +29,7 @@ Neither writes the project files. Files change only when Desktop saves, or when 
   - `ListLocalInstances` returns one entry per running instance: process id, port, connection string and the Desktop window title (the project name). When several instances are open, choose by that title, not by position. (Only seen with a single instance so far.)
   - The preview bridge doesn't use the port: it finds the Desktop window from the report folder, and `status` reports a `hostInstanceId` (the Desktop process id), which also changes on restart.
 - Launching Copilot from Desktop writes `.github/instructions/pbicontext.instructions.md` (connection details) and a `.gitignore` into the project. Both are throwaway and ignored. The file is removed when Desktop restarts and its port goes stale, so don't rely on it after the first connection.
+- **To test on a copy, copy the project folder in Explorer and open the copy's `.pbip` directly. Don't use Save As.** After a Save As, the Desktop process still belongs to the original project: bridge reloads report success but change nothing, and the original is what gets reloaded. (If you rename a copy, rename the `.pbip`, `.Report` and `.SemanticModel` together, or the bridge can't find the report.) The process command line shows which project a Desktop has open: `Get-CimInstance Win32_Process -Filter "Name='PBIDesktop.exe'"`.
 
 ## One writer at a time
 
@@ -53,16 +54,23 @@ Desktop (with the tools) or the files, never both with unsaved work.
 - **Read back `state` and `errorMessage` after the commit.** A measure with bad DAX still commits, with `state: SemanticError`; fix or delete it straight away.
 - For small metadata edits (descriptions, formats, folders), prefer the tools to editing files and reloading: a live update keeps the table's data (see below).
 - Test objects: hidden, named with a `ZZ ` prefix, deleted afterwards, then `List` to confirm and check `hasUnsavedChanges`.
-- Edits reach the files only on a Desktop save, which also adds `"MCP-PBIModeling"` to `PBI_ProTooling` in `model.tmdl`. Commit it with the save (see [Desktop round-trips](./desktop-round-trips.md)).
+- **Pass `connectionName` on every call**, especially when the connect and the next call are issued together: the tools otherwise report no last-used connection.
+- **Calculated columns**: create with `column_operations` (`expression`, `dataType`, `tableName`), then run `RefreshWithXMLA` `Calculate`. Until then a query fails with "needs to be recalculated or refreshed". Check the values with DAX (a count of `Has Question Link` matched the SQL count exactly). Bad DAX is kept with `state: SemanticError`, like measures: read back and delete it.
+- **Relationships** (`relationship_operations`): a second active relationship between the same two tables is rejected with a clear message and rolled back; create it with `isActive: false` instead. **Pass an explicit GUID `name`**: left blank, the tool names it from the tables and columns (`Action_Due Date_Date_Date`), where Desktop and `tmdl.add_relationship` use GUIDs.
+- **Pass `lineageTag`** on new objects if you want the repo's deterministic tags (`tmdl.tag`); the tools otherwise use random ones.
+- Edits reach the files only on a Desktop save, which also adds `"MCP-PBIModeling"` to `PBI_ProTooling` in `model.tmdl`. Commit it with the save (see [Desktop round-trips](./desktop-round-trips.md)). The saved diff for a new column and a relationship was minimal (CRLF, no reordering or other churn). The only difference from a helper-written column is that the tool's lacks the `annotation SummarizationSetBy = Automatic` line, which is harmless.
 
 ## Reloading files into Desktop
 
 Run `status` first and continue only on explicit `hasUnsavedChanges: false`.
 
+- **A reload that reports success may not have been applied.** Confirm with something visible: a screenshot of the change, or a DAX read-back for a model change.
+- `powerbi-report-author validate` currently reports pre-existing theme errors and slicer-height warnings on the sample reports, and skips schema checks when it can't fetch the schemas. Look only for findings in files you changed.
 - **PBIR only**: `--reload`.
 - **TMDL or other model files**: `--reload-with-model`, once, then process and verify. Three things to expect:
   1. **Reconnect the modeling connection** (`Disconnect`, `Connect`). The old connection kept returning the previous metadata, so a successful reload looked like a failed one.
-  2. **A table whose definition changed loses its imported data**, even for a one-line description edit. Calculated columns that read it (for example a label looked up with `RELATED`) then fall back to wrong values, and Desktop shows "calculated objects need to be manually refreshed" and "tables have incomplete or no data". `RefreshWithXMLA` `Calculate` alone did not bring the data back; a targeted `Full` refresh of each changed table (`table_operations` `RefreshWithXMLA`) did. Verify with DAX row counts.
+  2. **A table whose own properties changed in the file (e.g. its description) loses its imported data** on reload, and so does every other table you changed that way in the same reload; tables you didn't change keep theirs. Calculated columns that read the emptied table (for example a label looked up with `RELATED`) then fall back to wrong values, and Desktop shows "calculated objects need to be manually refreshed" and "tables have incomplete or no data". `RefreshWithXMLA` `Calculate` alone did not bring the data back (tested twice); a targeted `Full` refresh of each changed table (`table_operations` `RefreshWithXMLA`, one call per table) did, restoring every row count. Verify with DAX row counts against a baseline taken before the reload.
+     - **Not affected** (tested, rows unchanged): editing a measure in a file, or a calculated column inside a data table (e.g. a description). These apply live with no refresh needed. Only table-level changes need the refresh.
   3. **Page screenshots can look fine while this is wrong**, if the page doesn't use the affected column.
 - Local refresh uses the credentials Desktop already holds and has no Pro refresh limit. Refresh only the tables that changed.
 - Do not reload again while Desktop has unsaved changes. Ask the user to save or discard first.
@@ -81,4 +89,4 @@ Run `status` first and continue only on explicit `hasUnsavedChanges: false`.
 
 ## Not tried yet
 
-Relationships and calculated columns through the tools; reloads that change several tables; `--all-pages` screenshots.
+Measure-only and calculated-column file edits are safe to reload (see above); a two-table change has been tested only for table descriptions. Not yet tried: `--all-pages` screenshots, bulk edits, swapping data sources, a larger model. The bridge returned `HOST_UNAVAILABLE` once from a healthy Desktop right after local refreshes (the modeling connection still worked); cause unknown.

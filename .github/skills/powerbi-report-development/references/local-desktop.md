@@ -84,6 +84,7 @@ Run `status` first and continue only on explicit `hasUnsavedChanges: false`.
 - `preview "<folder>" --host desktop --screenshot "<dir>\page.png" --page <id>` is a **warm capture** of the window as it is: it does not reload from disk. Reload first (separately) when files changed. Page ids come from `preview-pages "<folder>"`.
 - Capture into a temporary folder outside the repo (under Local Application Data, `Power BI Report Authoring\Screenshots`), review the image, then delete the folder. Screenshots can contain data, so never write them into the project or a synced folder.
 - The bridge captures; it does not click. Test drillthrough, Back and other interactions in the browser (see [Dev workspace](./dev-workspace.md)).
+- **`--all-pages`** captures every page into a folder in one call (six pages took about 17 seconds, one PNG per page named after the page, no failures), without reloading. Review pages that depend on a selection (a drillthrough target) with care: they render in their unselected state.
 
 ## What this does not replace
 
@@ -93,4 +94,4 @@ Run `status` first and continue only on explicit `hasUnsavedChanges: false`.
 
 ## Not tried yet
 
-Measure-only and calculated-column file edits are safe to reload (see above); a two-table change has been tested only for table descriptions. Not yet tried: `--all-pages` screenshots, a larger model, a swap that is refreshed and kept (only trial swaps with rollback were tested), and trace and performance tools. The bridge returned `HOST_UNAVAILABLE` once from a healthy Desktop right after local refreshes (the modeling connection still worked) and was fine the next day; cause unknown.
+Measure-only and calculated-column file edits are safe to reload (see above); a two-table change has been tested only for table descriptions. Not yet tried: a larger model, a swap that is refreshed and kept (only trial swaps with rollback were tested), and trace and performance tools. The bridge returned `HOST_UNAVAILABLE` once from a healthy Desktop right after local refreshes (the modeling connection still worked) and was fine the next day; cause unknown.

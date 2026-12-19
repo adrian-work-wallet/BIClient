@@ -1,8 +1,16 @@
 # Developing Against a Power BI Workspace
 
-For day-to-day iteration, prefer the [local Desktop loop](./local-desktop.md): it checks DAX, refreshes and captures pages against the model open in Desktop, with no publishing and no refresh limit. Use a workspace for the final check in the service (date formats, query limits, drillthrough) and for anything the local loop can't do.
+An optional alternative to the [local Desktop loop](./local-desktop.md), which is the default. Use a workspace when the change depends on service behaviour (date and time formats, query limits on large models), when you need to click through drillthrough or Back, or when the local tooling isn't available. It is not a required step before a release.
 
 The loop: edit files, publish to a development workspace (seconds), check measures with DAX, then check the rendered pages in the integrated browser.
+
+**Prerequisites**: Azure CLI, Python 3 for the helpers, and the integrated browser with its Playwright tools.
+
+## Helpers (`Tools/PowerBI/PowerBIDev.ps1`, dot-sourced)
+
+- Finding and publishing: `Get-PbiItems`, `Publish-PbiSemanticModel`, `Publish-PbiReport`, `Export-PbiDefinition`, `Invoke-PbiRefresh`.
+- Querying: `Invoke-PbiDax` (raises DAX errors with a readable message).
+- Checking measures: `Test-PbiMeasures` (evaluates every measure in a measures `.tmdl`), `Get-PbiMeasureValues` (every measure's value in one filter context).
 
 ## One-off setup (by the user)
 
